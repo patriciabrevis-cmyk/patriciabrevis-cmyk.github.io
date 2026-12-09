@@ -1630,6 +1630,48 @@ function setLanguage(lang) {
 </script>
 
 <!-- FIN DEL SISTEMA DE CONTACTO -->
+    <!-- ACTUALIZACION DE LA FOTO LA PALABRA -->
+
+<script>
+(function () {
+
+    document.querySelectorAll(".pb-card")
+        .forEach(function(card) {
+
+            const title = card.querySelector("h3");
+
+            if (!title) return;
+
+            const name = title.textContent.trim();
+
+            if (
+                name === "La Palabra" ||
+                name === "The Word"
+            ) {
+
+                const photo = card.querySelector("img");
+
+                if (photo) {
+
+                    photo.src = "./la-palabra.png";
+
+                    photo.style.objectFit = "cover";
+                    photo.style.objectPosition = "center";
+
+                }
+
+                const credit = card.querySelector("small");
+
+                if (credit) credit.remove();
+
+            }
+
+        });
+
+})();
+</script>
+
+<!-- FIN DE LA ACTUALIZACIÓN -->
 </body>
     <!-- ELIMINAR CONTACTO ANTERIOR -->
 
