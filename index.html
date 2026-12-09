@@ -1031,6 +1031,604 @@ function setLanguage(lang) {
 }
 
 </script>
+<!-- SISTEMA DE CONTACTO Y RECOPILACION DE DATOS -->
+<!-- CICATRICES QUE EVANGELIZAN - PATRICIA BREVIS -->
 
+<style>
+
+.pb-contact-form {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 35px;
+    background: #fffdf8;
+    border: 1px solid #ded3bf;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(23,40,59,.10);
+    text-align: left;
+}
+
+.pb-form-header {
+    background: #17283B;
+    color: #F6F1E7;
+    padding: 35px 25px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.pb-form-header h3 {
+    color: #D4BA80;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 38px;
+    line-height: 1.15;
+    margin: 10px 0 15px;
+}
+
+.pb-form-header p {
+    font-style: italic;
+    font-size: 16px;
+    margin: 0;
+}
+
+.pb-form-cross {
+    color: #D4BA80;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.pb-field {
+    margin-bottom: 22px;
+}
+
+.pb-field label {
+    display: block;
+    color: #17283B;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.pb-field input,
+.pb-field select,
+.pb-field textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8cbb5;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #17283B;
+    font-family: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.pb-field textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.pb-field input:focus,
+.pb-field select:focus,
+.pb-field textarea:focus {
+    outline: 2px solid #B99A58;
+    outline-offset: 2px;
+}
+
+.pb-consent {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 18px 0;
+    color: #64594e;
+}
+
+.pb-consent input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #17283B;
+}
+
+.pb-submit {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    background: #17283B;
+    color: #D4BA80;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.pb-submit:hover:not(:disabled) {
+    background: #35485c;
+}
+
+.pb-submit:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.pb-privacy {
+    background: #F6F1E7;
+    padding: 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 25px;
+    color: #64594e;
+}
+
+.pb-privacy summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #17283B;
+}
+
+.pb-notice {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 15px;
+    color: #64594e;
+}
+
+.pb-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+@media(max-width:620px) {
+
+    .pb-contact-form {
+        padding: 18px;
+    }
+
+    .pb-form-header {
+        padding: 25px 15px;
+    }
+
+    .pb-form-header h3 {
+        font-size: 30px;
+    }
+}
+
+</style>
+
+<script>
+
+(function () {
+
+    // Se completara al activar Google Apps Script.
+    const FORM_URL = "";
+
+    const languages = {
+
+        es: {
+
+            title: "Caminemos juntos en la fe",
+
+            subtitle:
+                "Cada historia tiene un propósito. Cada cicatriz puede convertirse en un testimonio.",
+
+            name: "Nombre",
+
+            email: "Correo electrónico",
+
+            country: "País de residencia (opcional)",
+
+            source: "¿Cómo conociste nuestra página?",
+
+            reason: "Motivo del contacto",
+
+            message: "Tu mensaje",
+
+            select: "Seleccionar",
+
+            privacy:
+                "He leído el aviso de privacidad y autorizo el uso de mis datos para gestionar esta consulta.",
+
+            subscribe:
+                "Deseo recibir novedades sobre libros y futuras publicaciones (opcional).",
+
+            send: "Enviar mensaje",
+
+            privacyTitle: "Aviso de privacidad",
+
+            privacyText:
+                "Patricia Brevis utilizará estos datos para gestionar tu consulta y responderte. Los datos no se publicarán en esta página. Solo recibirás novedades si lo autorizas. Puedes solicitar acceso, corrección o eliminación de tus datos escribiendo a patriciabrevis2@gmail.com. Evita incluir información médica, financiera o documentos personales.",
+
+            pending:
+                "Formulario en preparación. Mientras tanto, puedes escribir a patriciabrevis2@gmail.com.",
+
+            sources: [
+                "Facebook",
+                "Instagram",
+                "Google",
+                "YouTube",
+                "WhatsApp",
+                "Recomendación personal",
+                "Otro"
+            ],
+
+            reasons: [
+                "Información sobre el libro",
+                "Interés en futuras publicaciones",
+                "Compartir un testimonio",
+                "Solicitud de oración",
+                "Reflexión cristiana",
+                "Consulta editorial",
+                "Invitación a una actividad",
+                "Otros"
+            ]
+
+        },
+
+        en: {
+
+            title: "Let Us Walk Together in Faith",
+
+            subtitle:
+                "Every story has a purpose. Every scar can become a testimony.",
+
+            name: "Name",
+
+            email: "Email address",
+
+            country: "Country of residence (optional)",
+
+            source: "How did you discover our website?",
+
+            reason: "Reason for contacting",
+
+            message: "Your message",
+
+            select: "Select",
+
+            privacy:
+                "I have read the privacy notice and agree to the use of my data to handle this inquiry.",
+
+            subscribe:
+                "I would like to receive news about books and future publications (optional).",
+
+            send: "Send message",
+
+            privacyTitle: "Privacy notice",
+
+            privacyText:
+                "Patricia Brevis will use your data to manage and respond to your inquiry. Your data will not be published on this website. You will receive updates only if you opt in. You may request access, correction or deletion of your data by contacting patriciabrevis2@gmail.com. Please avoid including medical or financial information or personal documents.",
+
+            pending:
+                "The contact form is being prepared. Meanwhile, you may write to patriciabrevis2@gmail.com.",
+
+            sources: [
+                "Facebook",
+                "Instagram",
+                "Google",
+                "YouTube",
+                "WhatsApp",
+                "Personal recommendation",
+                "Other"
+            ],
+
+            reasons: [
+                "Book information",
+                "Future publications",
+                "Share a testimony",
+                "Prayer request",
+                "Christian reflection",
+                "Publishing inquiry",
+                "Event invitation",
+                "Other"
+            ]
+
+        }
+
+    };
+
+    const sourceCodes = [
+        "facebook",
+        "instagram",
+        "google",
+        "youtube",
+        "whatsapp",
+        "recommendation",
+        "other"
+    ];
+
+    const reasonCodes = [
+        "book",
+        "publications",
+        "testimony",
+        "prayer",
+        "reflection",
+        "publishing",
+        "invitation",
+        "other"
+    ];
+
+    function options(labels, values, placeholder) {
+
+        return '<option value="">' +
+            placeholder +
+            '</option>' +
+
+            labels.map(function(label, index) {
+
+                return '<option value="' +
+                    values[index] +
+                    '">' +
+                    label +
+                    '</option>';
+
+            }).join("");
+
+    }
+
+    function createForm(lang) {
+
+        const t = languages[lang];
+
+        const section = document.getElementById(
+            "contacto-" + lang
+        );
+
+        if (!section) return;
+
+        if (section.querySelector(".pb-contact-form")) return;
+
+        const container = document.createElement("div");
+
+        container.className = "pb-contact-form";
+
+        container.innerHTML = `
+
+            <div class="pb-form-header">
+
+                <div class="pb-form-cross"
+                     aria-hidden="true">✝</div>
+
+                <h3>${t.title}</h3>
+
+                <p>${t.subtitle}</p>
+
+            </div>
+
+            <form id="pb-form-${lang}" method="POST">
+
+                <input type="hidden"
+                       name="idioma"
+                       value="${lang}">
+
+                <div class="pb-field">
+
+                    <label for="pb-nombre-${lang}">
+                        ${t.name} *
+                    </label>
+
+                    <input
+                        id="pb-nombre-${lang}"
+                        name="nombre"
+                        type="text"
+                        autocomplete="name"
+                        maxlength="120"
+                        required>
+
+                </div>
+
+                <div class="pb-field">
+
+                    <label for="pb-email-${lang}">
+                        ${t.email} *
+                    </label>
+
+                    <input
+                        id="pb-email-${lang}"
+                        name="correo"
+                        type="email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required>
+
+                </div>
+
+                <div class="pb-field">
+
+                    <label for="pb-pais-${lang}">
+                        ${t.country}
+                    </label>
+
+                    <input
+                        id="pb-pais-${lang}"
+                        name="pais"
+                        autocomplete="country-name"
+                        maxlength="100">
+
+                </div>
+
+                <div class="pb-field">
+
+                    <label for="pb-canal-${lang}">
+                        ${t.source}
+                    </label>
+
+                    <select
+                        id="pb-canal-${lang}"
+                        name="canal">
+
+                        ${options(
+                            t.sources,
+                            sourceCodes,
+                            t.select
+                        )}
+
+                    </select>
+
+                </div>
+
+                <div class="pb-field">
+
+                    <label for="pb-motivo-${lang}">
+                        ${t.reason} *
+                    </label>
+
+                    <select
+                        id="pb-motivo-${lang}"
+                        name="motivo"
+                        required>
+
+                        ${options(
+                            t.reasons,
+                            reasonCodes,
+                            t.select
+                        )}
+
+                    </select>
+
+                </div>
+
+                <div class="pb-field">
+
+                    <label for="pb-mensaje-${lang}">
+                        ${t.message} *
+                    </label>
+
+                    <textarea
+                        id="pb-mensaje-${lang}"
+                        name="mensaje"
+                        minlength="5"
+                        maxlength="3000"
+                        required></textarea>
+
+                </div>
+
+                <!-- CAMPO ANTI-SPAM BASICO -->
+
+                <div class="pb-trap" aria-hidden="true">
+
+                    <input
+                        type="text"
+                        name="website"
+                        tabindex="-1"
+                        autocomplete="off">
+
+                </div>
+
+                <label class="pb-consent">
+
+                    <input
+                        type="checkbox"
+                        name="privacidad"
+                        value="aceptado"
+                        required>
+
+                    <span>${t.privacy}</span>
+
+                </label>
+
+                <label class="pb-consent">
+
+                    <input
+                        type="checkbox"
+                        name="suscripción"
+                        value="si">
+
+                    <span>${t.subscribe}</span>
+
+                </label>
+
+                <input
+                    type="hidden"
+                    name="origen"
+                    value="web-patricia-brevis">
+
+                <input
+                    type="hidden"
+                    name="version_privacidad"
+                    value="1.0">
+
+                <button
+                    class="pb-submit"
+                    type="submit"
+                    disabled>
+
+                    ${t.send}
+
+                </button>
+
+                <p class="pb-notice" role="status">
+                    ${t.pending}
+                </p>
+
+                <details class="pb-privacy">
+
+                    <summary>
+                        ${t.privacyTitle}
+                    </summary>
+
+                    <p>${t.privacyText}</p>
+
+                </details>
+
+            </form>
+
+        `;
+
+        section.appendChild(container);
+
+        const form = container.querySelector("form");
+        const button = form.querySelector(".pb-submit");
+        const notice = form.querySelector(".pb-notice");
+
+        if (
+            FORM_URL.startsWith(
+                "https://script.google.com/macros/s/"
+            ) &&
+            FORM_URL.endsWith("/exec")
+        ) {
+
+            form.action = FORM_URL;
+
+            button.disabled = false;
+
+            notice.textContent = "";
+
+            const oldContact =
+                section.querySelector(".contact-card");
+
+            if (oldContact) {
+
+                oldContact.hidden = true;
+                oldContact.style.display = "none";
+
+            }
+
+        } else {
+
+            form.addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+            });
+
+        }
+
+    }
+
+    createForm("es");
+    createForm("en");
+
+})();
+
+</script>
+
+<!-- FIN DEL SISTEMA DE CONTACTO -->
 </body>
 </html>
