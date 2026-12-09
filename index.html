@@ -1,445 +1,1036 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cicatrices que evangelizan — Patricia Brevis</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    : root {
-      --azul: #17283B;
-      --dorado: #B99A58;
-      --marfil: #F6F1E7;
-      --blanco: #FFFFFF;
-      --tierra: #786B5F;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17283b">
+<meta name="description" content="Cicatrices que evangelizan. Una obra de Patricia Brevis sobre la fidelidad a Cristo, la esperanza y la restauración espiritual.">
+<title>Cicatrices que evangelizan — Patricia Brevis</title>
 
-    * {
-      box-sizing: border-box;
-    }
+<style>
 
-    html {
-      scroll-behaviour: smooth;
-    }
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap');
+
+:root {
+    --navy: #17283b;
+    --gold: #d4ba80;
+    --ivory: #f6f1e7;
+    --ink: #263749;
+    --muted: #64594e;
+    --line: #ded3bf;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 100%;
+    margin: auto;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 5%;
+    background: var(--navy);
+    color: var(--gold);
+    border-bottom: 1px solid #ffffff20;
+}
+
+.brand {
+    font: 600 15px system-ui, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.lang-switcher {
+    display: flex;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 0;
+    color: var(--ivory);
+    cursor: pointer;
+    padding: 10px 15px;
+    font: 600 13px system-ui, sans-serif;
+}
+
+.lang-btn.active {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+header {
+    text-align: center;
+    min-height: 580px;
+    padding: 100px 24px;
+    background:
+        linear-gradient(
+            115deg,
+            rgba(17,30,45,.83),
+            rgba(23,40,59,.68)
+        ),
+        url('https://images.unsplash.com/photo-1521534282958-93bd18297354?auto=format&fit=crop&w=1800&q=85')
+        center center / cover no-repeat;
+    background-color: var(--navy);
+    color: var(--ivory);
+    border-bottom: 4px solid var(--gold);
+}
+
+.badge {
+    display: block;
+    color: var(--gold);
+    font: 600 12px system-ui, sans-serif;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.cross {
+    width: 150px;
+    height: 56px;
+    display: block;
+    margin: 0 auto 24px;
+    color: var(--gold);
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(44px, 7vw, 86px);
+    font-weight: 600;
+    line-height: 1.07;
+    color: var(--gold);
+    max-width: 1050px;
+    margin: 0 auto 22px;
+    text-shadow: 0 3px 15px #00000060;
+}
+
+.subtitle {
+    font-size: clamp(18px, 2.5vw, 25px);
+    font-style: italic;
+    max-width: 750px;
+    margin: 0 auto 24px;
+    color: var(--ivory);
+}
+
+.author {
+    font: 600 14px system-ui, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 28px;
+}
+
+.hero-link,
+.btn-contact {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 5px;
+    padding: 14px 28px;
+    font: 600 14px/1.5 system-ui, sans-serif;
+    transition: background .2s ease;
+}
+
+.hero-link:hover,
+.btn-contact:hover {
+    background: #ebd3a3;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: var(--navy);
+    padding: 18px 15px;
+}
+
+nav a {
+    color: var(--ivory);
+    text-decoration: none;
+    font: 500 13px system-ui, sans-serif;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+section {
+    max-width: 900px;
+    margin: auto;
+    padding: 55px 25px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 20px;
+}
+
+section:last-of-type {
+    border: 0;
+}
+
+h2 {
+    color: var(--navy);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.2;
+    font-weight: 600;
+    margin: 0 0 24px;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 65px;
+    height: 2px;
+    background: #ae9051;
+    margin-top: 15px;
+}
+
+p {
+    margin: 0 0 1.15em;
+}
+
+.quote-box {
+    background: #fffdf8;
+    border-left: 4px solid #ae9051;
+    padding: 30px;
+    margin: 30px 0 0;
+    font-size: 1.3em;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.pb-gallery {
+    max-width: 1150px;
+    padding: 55px 24px;
+}
+
+.pb-gallery h2 {
+    text-align: center;
+}
+
+.pb-gallery h2::after {
+    margin: 18px auto;
+    width: 80px;
+}
+
+.pb-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 28px;
+}
+
+.pb-card {
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #17283b12;
+    transition: transform .3s ease;
+}
+
+.pb-card:hover {
+    transform: translateY(-5px);
+}
+
+.pb-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    background: #d8c8af;
+}
+
+.pb-card-text {
+    padding: 25px;
+    text-align: center;
+}
+
+.pb-card h3 {
+    font: 600 34px/1.2 'Cormorant Garamond', Georgia, serif;
+    color: var(--navy);
+    margin: 0 0 12px;
+}
+
+.pb-card p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 0;
+}
+
+.pb-card small {
+    display: block;
+    margin-top: 15px;
+    font: 11px/1.4 system-ui, sans-serif;
+}
+
+.pb-card small a {
+    color: #72551e;
+}
+
+.spiritual-banner {
+    max-width: 100%;
+    text-align: center;
+    padding: 65px 25px;
+    background: var(--navy);
+    color: var(--ivory);
+}
+
+.spiritual-banner h2 {
+    color: var(--gold);
+    font-size: 40px;
+}
+
+.spiritual-banner h2::after {
+    margin: 20px auto;
+}
+
+.spiritual-banner p {
+    max-width: 800px;
+    margin: auto;
+    font-style: italic;
+    font-size: 22px;
+}
+
+.author-card {
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 35px;
+    box-shadow: 0 6px 25px #17283b0d;
+}
+
+.contact-card {
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    padding: 35px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.contact-card .btn-contact {
+    background: var(--navy);
+    color: var(--ivory);
+}
+
+.contact-card .btn-contact:hover {
+    background: #35485c;
+}
+
+.email-text {
+    display: block;
+    margin-top: 14px;
+    font: 14px/1.5 system-ui, sans-serif;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+footer {
+    background: var(--navy);
+    color: var(--ivory);
+    text-align: center;
+    padding: 40px 20px;
+    font: 13px/1.5 system-ui, sans-serif;
+}
+
+footer p {
+    margin: 0 0 10px;
+}
+
+footer a {
+    color: var(--gold);
+}
+
+.footer-name {
+    font: 600 28px 'Cormorant Garamond', Georgia, serif;
+    color: var(--gold);
+}
+
+.hidden {
+    display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #a87922;
+    outline-offset: 4px;
+}
+
+@media(max-width:620px) {
 
     body {
-      margin: 0;
-      background: var(--marfil);
-      color: var(--azul);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 17px;
-      line-height: 1.85;
+        font-size: 16px;
     }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: centre;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding: 18px 32px;
-      background: var(--azul);
-      border-bottom: 1px solid rgba(185, 154, 88, 0.25);
+    .top-bar {
+        padding: 14px 16px;
+        gap: 8px;
     }
 
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-
-    nav a {
-      color: var(--blanco);
-      text-decoration: none;
-      font-size: 15px;
-      transition: colour 0.2s ease;
-    }
-
-    nav a: hover {
-      color: var(--dorado);
-    }
-
-    .lang-switcher {
-      display: inline-flex;
-      border: 1px solid var(--dorado);
-      border-radius: 6px;
-      overflow: hidden;
+    .brand {
+        font-size: 11px;
     }
 
     .lang-btn {
-      background: transparent;
-      color: var(--blanco);
-      border: none;
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 0;
-      cursor: pointer;
+        padding: 8px;
     }
 
-    .lang-btn.active {
-      background: var(--dorado);
-      color: var(--azul);
-    }
-
-    .lang-btn:hover:not(.active) {
-      background: rgba(185, 154, 88, 0.2);
-      color: var(--dorado);
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #17283B, #34465A);
-      color: var(--blanco);
-      padding: 95px 25px;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--dorado);
-      border: 1px solid var(--dorado);
-      padding: 5px 16px;
-      border-radius: 999px;
-      margin-bottom: 22px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      line-height: 1.2;
-      margin-top: 0;
-    }
-
-    h1 {
-      font-size: clamp(38px, 6vw, 72px);
-    }
-
-    h2 {
-      font-size: clamp(30px, 4vw, 44px);
-    }
-
-    h3 {
-      font-size: 28px;
-    }
-
-    .hero h1 {
-      color: var(--dorado);
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      max-width: 760px;
-      margin: 20px auto;
-      font-size: 21px;
-      font-style: italic;
-      color: var(--marfil);
-    }
-
-    .hero .author {
-      font-style: normal;
-      font-size: 16px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--dorado);
-      margin-top: 28px;
-      font-weight: 600;
-    }
-
-    main {
-      max-width: 960px;
-      margin: auto;
-      padding: 25px;
+    header {
+        min-height: 460px;
+        padding: 65px 20px;
     }
 
     section {
-      padding: 45px 15px;
+        padding: 35px 22px;
     }
 
-    section h2 {
-      color: var(--azul);
-      border-bottom: 2px solid var(--dorado);
-      padding-bottom: 15px;
-      margin-bottom: 28px;
-    }
-
-    p {
-      margin-bottom: 20px;
-    }
-
-    .card {
-      background: var(--blanco);
-      border-radius: 12px;
-      padding: 35px;
-      box-shadow: 0 8px 30px rgba(23, 40, 59, 0.08);
-    }
-
-    blockquote {
-      margin: 30px 0;
-      padding: 22px 30px;
-      border-left: 4px solid var(--dorado);
-      background: var(--blanco);
-      font-style: italic;
-      color: var(--tierra);
-      border-radius: 0 8px 8px 0;
-      box-shadow: 0 4px 18px rgba(23, 40, 59, 0.05);
-    }
-
-    a {
-      color: #72591F;
-    }
-
-    button, .btn, .button {
-      display: inline-block;
-      background: var(--dorado);
-      color: var(--azul);
-      border: none;
-      padding: 14px 28px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    button: hover, .btn: hover, .button: hover {
-      background: #D4BA80;
-    }
-
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid #99762D;
-      outline-offset: 4px;
-    }
-
-    .contact-center {
-      text-align: centre;
-    }
-
-    .email-label {
-      display: block;
-      margin-top: 14px;
-      font-size: 15px;
-      color: var(--tierra);
-    }
-
-    footer {
-      background: var(--azul);
-      color: var(--marfil);
-      text-align: centre;
-      padding: 40px 20px;
-      margin-top: 30px;
-    }
-
-    footer a {
-      color: var(--dorado);
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      body {
-        font-size: 16px;
-      }
-
-      nav {
-        justify-content: centre;
-        padding: 16px;
-        gap: 14px;
-      }
-
-      .hero {
-        padding: 60px 20px;
-      }
-
-      main {
-        padding: 12px;
-      }
-
-      section {
-        padding: 30px 10px;
-      }
-
-      .card {
+    .quote-box,
+    .contact-card,
+    .author-card {
         padding: 22px;
-      }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behaviour: auto;
-      }
+    .pb-grid {
+        grid-template-columns: 1fr;
     }
-  </style>
+
+    .pb-gallery {
+        padding: 35px 20px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .spiritual-banner {
+        padding: 45px 20px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .pb-card {
+        transition: none;
+    }
+
+    .pb-card:hover {
+        transform: none;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
-  <!-- BARRA DE NAVEGACIÓN -->
-  <nav>
-    <div class="nav-links" id="nav-es">
-      <a href="#obra-es">Sobre la obra</a>
-      <a href="#autora-es">Sobre la autora</a>
-      <a href="#contacto-es">Contacto</a>
-    </div>
-    <div class="nav-links hidden" id="nav-en">
-      <a href="#obra-en">About the Book</a>
-      <a href="#autora-en">About the Author</a>
-      <a href="#contacto-en">Contact</a>
-    </div>
-    <div class="lang-switcher" role="group" aria-label="Selector de idioma / Language switcher">
-      <button id="btn-es" class="lang-btn active" onclick="setLanguage('es')">Español</button>
-      <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">English</button>
-    </div>
-  </nav>
+<div class="container">
 
-  <!-- VERSIÓN EN ESPAÑOL -->
-  <div id="content-es">
-    <div class="hero">
-      <span class="badge">Libro en preparación</span>
-      <h1>Cicatrices que evangelizan</h1>
-      <p>Cómo la fidelidad a Cristo me sostuvo cuando lo perdí todo</p>
-      <p class="author">Por Patricia Brevis</p>
+<div class="top-bar">
+
+    <span class="brand">
+        Patricia Brevis · Autora
+    </span>
+
+    <div class="lang-switcher"
+         role="group"
+         aria-label="Selector de idioma / Language switcher">
+
+        <button id="btn-es"
+                aria-pressed="true"
+                type="button"
+                class="lang-btn active"
+                onclick="setLanguage('es')">
+            Español
+        </button>
+
+        <button id="btn-en"
+                aria-pressed="false"
+                type="button"
+                class="lang-btn"
+                onclick="setLanguage('en')">
+            English
+        </button>
+
+    </div>
+</div>
+
+<!-- VERSION EN ESPAÑOL -->
+
+<div id="content-es">
+
+<nav aria-label="Navegación principal">
+
+    <a href="#inicio-es">Inicio</a>
+    <a href="#obra-es">La obra</a>
+    <a href="#galeria-es">Fe y esperanza</a>
+    <a href="#autora-es">La autora</a>
+    <a href="#contacto-es">Contacto</a>
+
+</nav>
+
+<header id="inicio-es">
+
+    <span class="badge">Libro en preparación</span>
+
+    <svg class="cross"
+         viewBox="0 0 150 56"
+         aria-hidden="true"
+         fill="none"
+         stroke="currentColor">
+
+        <path d="M75 2V54 M61 19H89"
+              stroke-width="1.7"/>
+
+        <path d="M0 30H48 M102 30H150"
+              opacity=".65"/>
+
+    </svg>
+
+    <h1>Cicatrices que evangelizan</h1>
+
+    <p class="subtitle">
+        Cómo la fidelidad a Cristo me sostuvo cuando lo perdí todo
+    </p>
+
+    <p class="author">
+        Por Patricia Brevis
+    </p>
+
+    <a class="hero-link" href="#obra-es">
+        Descubre la obra
+    </a>
+
+</header>
+
+<section id="obra-es">
+
+    <h2>Sobre la obra</h2>
+
+    <p>
+        Hay pérdidas que parecen arrasar con toda certeza humana y dejan marcas profundas en el alma. Sin embargo, cuando esas heridas son entregadas a Dios, dejan de ser señales de derrota para convertirse en testimonio vivo de su gracia y fidelidad.
+    </p>
+
+    <p>
+        <em>Cicatrices que evangelizan</em> es un relato íntimo y honesto sobre atravesar el despojo, el desarraigo y la incertidumbre agarrada de la mano de Cristo, descubriendo que lo que parecía el final era en realidad el comienzo de una restauración más profunda.
+    </p>
+
+    <div class="quote-box">
+        «Las cicatrices no niegan la herida; confirman que la gracia fue más fuerte que el dolor y que la historia no terminó en la caída.»
     </div>
 
-    <main>
-      <section id="obra-es">
-        <h2>Sobre la obra</h2>
-        <div class="card">
-          <p>
-            Hay pérdidas que parecen arrasar con toda certeza humana y dejan marcas profundas en el alma. Sin embargo, cuando esas heridas son entregadas a Dios, dejan de ser señales de derrota para convertirse en testimonio vivo de su gracia y fidelidad.
-          </p>
-          <p>
-            <em>Cicatrices que evangelizan</em> es un relato íntimo y honesto sobre atravesar el despojo, el desarraigo y la incertidumbre agarrada de la mano de Cristo, descubriendo que lo que parecía el final era en realidad el comienzo de una restauración más profunda.
-          </p>
-          <blockquote>
-            «Las cicatrices no niegan la herida; confirman que la gracia fue más fuerte que el dolor y que la historia no terminó en la caída.»
-          </blockquote>
-        </div>
-      </section>
+</section>
 
-      <section id="autora-es">
-        <h2>Sobre la autora</h2>
-        <div class="card">
-          <p>
-            <strong>Patricia Brevis</strong> es economista, académica y educadora con máster en Pedagogía Universitaria. A lo largo de su vida ha unido la vocación docente y la investigación comunitaria con una fe probada en los momentos más exigentes de su camino entre América Latina y Nueva Zelanda.
-          </p>
-          <p>
-            Hoy escribe para compartir cómo la fidelidad de Cristo sostiene, reconstruye y da sentido incluso en medio de las pruebas más silenciosas.
-          </p>
-        </div>
-      </section>
+<section class="pb-gallery" id="galeria-es">
 
-      <section id="contacto-es">
-        <h2>Contacto y novedades</h2>
-        <div class=" card contact-centre">
-          <p>
+    <h2>Un camino de fe y restauración</h2>
+
+    <div class="pb-grid">
+
+        <article class="pb-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1521534282958-93bd18297354?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                alt="Amanecer entre montañas"
+                loading="lazy">
+
+            <div class="pb-card-text">
+
+                <h3>La esperanza</h3>
+
+                <p>
+                    La luz de Cristo permanece aun en medio de la oscuridad.
+                </p>
+
+                <small>
+                    <a href="https://unsplash.com/photos/pn_Pp9P8P2U"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Wolfgang Moritzer / Unsplash
+                    </a>
+                </small>
+
+            </div>
+
+        </article>
+
+        <article class="pb-card">
+
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Bowl%2C_19th_century_%28CH_18345219%29.jpg"
+                alt="Cerámica restaurada"
+                loading="lazy">
+
+            <div class="pb-card-text">
+
+                <h3>La restauración</h3>
+
+                <p>
+                    Las cicatrices pueden convertirse en testimonios de la gracia de Dios.
+                </p>
+
+                <small>
+                    <a href="https://commons.wikimedia.org/wiki/File:Bowl,_19th_century_(CH_18345219).jpg"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Cooper Hewitt / Wikimedia Commons
+                    </a>
+                </small>
+
+            </div>
+
+        </article>
+
+        <article class="pb-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1747738609473-9e92707075eb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                alt="Biblia abierta"
+                loading="lazy">
+
+            <div class="pb-card-text">
+
+                <h3>La Palabra</h3>
+
+                <p>
+                    La Palabra de Dios ilumina nuestro camino.
+                </p>
+
+                <small>
+                    <a href="https://unsplash.com/photos/VbcEb-Fkuzs"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Aaron Burden / Unsplash
+                    </a>
+                </small>
+
+            </div>
+
+        </article>
+
+        <article class="pb-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1705115762913-b8a6cba4eae7?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                alt="Camino entre montañas de Nueva Zelanda"
+                loading="lazy">
+
+            <div class="pb-card-text">
+
+                <h3>La fidelidad</h3>
+
+                <p>
+                    Permanecer fiel a Cristo, aun en medio de la adversidad.
+                </p>
+
+                <small>
+                    <a href="https://unsplash.com/photos/CfVFNL9EFDI"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Wallace Fonseca / Unsplash
+                    </a>
+                </small>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="spiritual-banner">
+
+    <h2>La gracia transforma</h2>
+
+    <p>
+        Las heridas no tienen la última palabra.
+        En Cristo, la esperanza permanece y las cicatrices pueden convertirse en testimonios de fe.
+    </p>
+
+</section>
+
+<section id="autora-es">
+
+    <h2>Sobre la autora</h2>
+
+    <div class="author-card">
+
+        <p>
+            <strong>Patricia Brevis</strong> es economista, académica y educadora con Máster en Pedagogía Universitaria. A lo largo de su vida ha unido la vocación docente y la investigación comunitaria con una fe probada en los momentos más exigentes de su camino entre América Latina y Nueva Zelanda. Hoy escribe para compartir cómo la fidelidad de Cristo sostiene, reconstruye y da sentido incluso en medio de las pruebas más silenciosas.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="contacto-es">
+
+    <h2>Contacto y novedades</h2>
+
+    <div class="contact-card">
+
+        <p>
             Si deseas recibir noticias sobre el lanzamiento del libro, compartir una reflexión o ponerte en contacto por motivos editoriales o comunitarios, escríbeme directamente:
-          </p>
-          <a class="btn" href="mailto:patriciabrevis2@gmail.com?subject=Consulta%20sobre%20el%20libro%20Cicatrices%20que%20evangelizan">
+        </p>
+
+        <a class="btn-contact"
+           href="mailto:patriciabrevis2@gmail.com?subject=Consulta%20sobre%20el%20libro%20Cicatrices%20que%20evangelizan">
+
             Escribir a Patricia
-          </a>
-          <span class="email-label">patriciabrevis2@gmail.com</span>
-        </div>
-      </section>
-    </main>
 
-    <footer>
-      <p>&copy; 2026 Patricia Brevis &middot; <a href="mailto:patriciabrevis2@gmail.com">patriciabrevis2@gmail.com</a></p>
-    </footer>
-  </div>
+        </a>
 
-  <!-- VERSIÓN EN INGLÉS -->
-  <div id="content-en" class="hidden">
-    <div class="hero">
-      <span class="badge">Forthcoming Book</span>
-      <h1>Scars That Evangelize</h1>
-      <p>How Faithfulness to Christ Sustained Me When I Lost Everything</p>
-      <p class="author">By Patricia Brevis</p>
+        <span class="email-text">
+            patriciabrevis2@gmail.com
+        </span>
+
     </div>
 
-    <main>
-      <section id="obra-en">
-        <h2>About the Book</h2>
-        <div class="card">
-          <p>
-            Some losses seem to sweep away every human certainty, leaving deep marks upon the soul. Yet when those wounds are surrendered to God, they cease to be signs of defeat and become a living testimony of His grace and faithfulness.
-          </p>
-          <p>
-            <em>Scars That Evangelize</em> is an intimate and candid account of walking through loss, uprooting, and uncertainty holding fast to Christ—discovering that what looked like the end was in truth the beginning of a deeper restoration.
-          </p>
-          <blockquote>
-            “Scars do not deny the wound; they confirm that grace was stronger than the pain, and that the story did not end in the fall.”
-          </blockquote>
-        </div>
-      </section>
+</section>
 
-      <section id="autora-en">
-        <h2>About the Author</h2>
-        <div class="card">
-          <p>
-            <strong>Patricia Brevis</strong> is an economist, academic, and educator holding a Master’s degree in University Pedagogy. Throughout her life, she has woven together a vocation for teaching and community-engaged research with a faith tested through the most demanding seasons of her journey between Latin America and New Zealand.
-          </p>
-          <p>
-            Today, she writes to share how Christ’s faithfulness sustains, rebuilds, and brings purpose even in the quietest trials.
-          </p>
-        </div>
-      </section>
+<footer>
 
-      <section id="contacto-en">
-        <h2>Contact &amp; Updates</h2>
-        <div class=" card contact-centre">
-          <p>
+    <p class="footer-name">Patricia Brevis</p>
+
+    <p>Fe · Esperanza · Restauración</p>
+
+    <p>
+        Fotografía de portada:
+        <a href="https://unsplash.com/photos/pn_Pp9P8P2U">
+            Wolfgang Moritzer / Unsplash
+        </a>
+    </p>
+
+    <p>
+        &copy; 2026 Patricia Brevis.
+        Todos los derechos reservados.
+    </p>
+
+</footer>
+
+</div>
+
+<!-- VERSION EN INGLÉS -->
+
+<div id="content-en" class="hidden" lang="en">
+
+<nav aria-label="Main navigation">
+
+    <a href="#inicio-en">Home</a>
+    <a href="#obra-en">The Book</a>
+    <a href="#galeria-en">Faith and Hope</a>
+    <a href="#autora-en">The Author</a>
+    <a href="#contacto-en">Contact</a>
+
+</nav>
+
+<header id="inicio-en">
+
+    <span class="badge">Forthcoming Book</span>
+
+    <svg class="cross"
+         viewBox="0 0 150 56"
+         aria-hidden="true"
+         fill="none"
+         stroke="currentColor">
+
+        <path d="M75 2V54 M61 19H89"
+              stroke-width="1.7"/>
+
+        <path d="M0 30H48 M102 30H150"
+              opacity=".65"/>
+
+    </svg>
+
+    <h1>Scars That Evangelize</h1>
+
+    <p class="subtitle">
+        How Faithfulness to Christ Sustained Me When I Lost Everything
+    </p>
+
+    <p class="author">
+        By Patricia Brevis
+    </p>
+
+    <a class="hero-link" href="#obra-en">
+        Discover the Book
+    </a>
+
+</header>
+
+<section id="obra-en">
+
+    <h2>About the Book</h2>
+
+    <p>
+        Some losses seem to sweep away every human certainty, leaving deep marks upon the soul. Yet when those wounds are surrendered to God, they cease to be signs of defeat and become a living testimony of His grace and faithfulness.
+    </p>
+
+    <p>
+        <em>Scars That Evangelize</em> is an intimate and candid account of walking through loss, uprooting, and uncertainty holding fast to Christ—discovering that what looked like the end was in truth the beginning of a deeper restoration.
+    </p>
+
+    <div class="quote-box">
+        “Scars do not deny the wound; they confirm that grace was stronger than the pain, and that the story did not end in the fall.”
+    </div>
+
+</section>
+
+<section class="pb-gallery" id="galeria-en">
+
+    <h2>A Journey of Faith and Restoration</h2>
+
+    <div class="pb-grid">
+
+        <article class="pb-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1521534282958-93bd18297354?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                alt="Sunrise among mountains"
+                loading="lazy">
+
+            <div class="pb-card-text">
+
+                <h3>Hope</h3>
+
+                <p>
+                    The light of Christ remains even in the midst of darkness.
+                </p>
+
+                <small>
+                    <a href="https://unsplash.com/photos/pn_Pp9P8P2U"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Wolfgang Moritzer / Unsplash
+                    </a>
+                </small>
+
+            </div>
+
+        </article>
+
+        <article class="pb-card">
+
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Bowl%2C_19th_century_%28CH_18345219%29.jpg"
+                alt="Restored ceramic bowl"
+                loading="lazy">
+
+            <div class="pb-card-text">
+
+                <h3>Restoration</h3>
+
+                <p>
+                    Scars can become testimonies of God's grace.
+                </p>
+
+                <small>
+                    <a href="https://commons.wikimedia.org/wiki/File:Bowl,_19th_century_(CH_18345219).jpg"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Cooper Hewitt / Wikimedia Commons
+                    </a>
+                </small>
+
+            </div>
+
+        </article>
+
+        <article class="pb-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1747738609473-9e92707075eb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                alt="Open Bible"
+                loading="lazy">
+
+            <div class="pb-card-text">
+
+                <h3>The Word</h3>
+
+                <p>
+                    God's Word illuminates our path.
+                </p>
+
+                <small>
+                    <a href="https://unsplash.com/photos/VbcEb-Fkuzs"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Aaron Burden / Unsplash
+                    </a>
+                </small>
+
+            </div>
+
+        </article>
+
+        <article class="pb-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1705115762913-b8a6cba4eae7?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                alt="Mountain trail in New Zealand"
+                loading="lazy">
+
+            <div class="pb-card-text">
+
+                <h3>Faithfulness</h3>
+
+                <p>
+                    Remaining faithful to Christ, even in the midst of adversity.
+                </p>
+
+                <small>
+                    <a href="https://unsplash.com/photos/CfVFNL9EFDI"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Wallace Fonseca / Unsplash
+                    </a>
+                </small>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="spiritual-banner">
+
+    <h2>Grace Transforms</h2>
+
+    <p>
+        Wounds do not have the final word.
+        In Christ, hope remains, and scars can become testimonies of faith.
+    </p>
+
+</section>
+
+<section id="autora-en">
+
+    <h2>About the Author</h2>
+
+    <div class="author-card">
+
+        <p>
+            <strong>Patricia Brevis</strong> is an economist, academic, and educator holding a Master’s degree in University Pedagogy. Throughout her life, she has woven together a vocation for teaching and community-engaged research with a faith tested through the most demanding seasons of her journey between Latin America and New Zealand. Today, she writes to share how Christ’s faithfulness sustains, rebuilds, and brings purpose even in the quietest trials.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="contacto-en">
+
+    <h2>Contact &amp; Updates</h2>
+
+    <div class="contact-card">
+
+        <p>
             If you would like to receive updates on the book’s release, share a reflection, or reach out for publishing or community inquiries, feel free to write directly:
-          </p>
-          <a class="btn" href="mailto:patriciabrevis2@gmail.com?subject=Inquiry%20about%20the%20book%20Scars%20That%20Evangelize">
+        </p>
+
+        <a class="btn-contact"
+           href="mailto:patriciabrevis2@gmail.com?subject=Inquiry%20about%20the%20book%20Scars%20That%20Evangelize">
+
             Write to Patricia
-          </a>
-          <span class="email-label">patriciabrevis2@gmail.com</span>
-        </div>
-      </section>
-    </main>
 
-    <footer>
-      <p>&copy; 2026 Patricia Brevis &middot; <a href="mailto:patriciabrevis2@gmail.com">patriciabrevis2@gmail.com</a></p>
-    </footer>
-  </div>
+        </a>
 
-  <script>
-    function setLanguage(lang) {
-      const contentEs = document.getElementById('content-es');
-      const contentEn = document.getElementById('content-en');
-      const navEs = document.getElementById('nav-es');
-      const navEn = document.getElementById('nav-en');
-      const btnEs = document.getElementById('btn-es');
-      const btnEn = document.getElementById('btn-en');
+        <span class="email-text">
+            patriciabrevis2@gmail.com
+        </span>
 
-      if (lang === 'en') {
-        contentEs.classList.add('hidden');
-        contentEn.classList.remove('hidden');
-        navEs.classList.add('hidden');
-        navEn.classList.remove('hidden');
-        btnEn.classList.add('active');
-        btnEs.classList.remove('active');
-        document.documentElement.lang = 'en';
-        document.title = 'Scars That Evangelize — Patricia Brevis';
-      } else {
-        contentEn.classList.add('hidden');
-        contentEs.classList.remove('hidden');
-        navEn.classList.add('hidden');
-        navEs.classList.remove('hidden');
-        btnEs.classList.add('active');
-        btnEn.classList.remove('active');
-        document.documentElement.lang = 'es';
-        document.title = 'Cicatrices que evangelizan — Patricia Brevis';
-      }
-    }
-  </script>
+    </div>
+
+</section>
+
+<footer>
+
+    <p class="footer-name">Patricia Brevis</p>
+
+    <p>Faith · Hope · Restoration</p>
+
+    <p>
+        Cover photograph:
+        <a href="https://unsplash.com/photos/pn_Pp9P8P2U">
+            Wolfgang Moritzer / Unsplash
+        </a>
+    </p>
+
+    <p>
+        &copy; 2026 Patricia Brevis.
+        All rights reserved.
+    </p>
+
+</footer>
+
+</div>
+
+</div>
+
+<script>
+
+function setLanguage(lang) {
+
+    const contentEs = document.getElementById('content-es');
+    const contentEn = document.getElementById('content-en');
+    const btnEs = document.getElementById('btn-es');
+    const btnEn = document.getElementById('btn-en');
+    const brand = document.querySelector('.brand');
+
+    const english = lang === 'en';
+
+    contentEs.classList.toggle('hidden', english);
+    contentEn.classList.toggle('hidden', !english);
+
+    btnEs.classList.toggle('active', !english);
+    btnEn.classList.toggle('active', english);
+
+    btnEs.setAttribute('aria-pressed', String(!english));
+    btnEn.setAttribute('aria-pressed', String(english));
+
+    document.documentElement.lang = english ? 'en' : 'es';
+
+    document.title = english
+        ? 'Scars That Evangelize — Patricia Brevis'
+        : 'Cicatrices que evangelizan — Patricia Brevis';
+
+    brand.textContent = english
+        ? 'Patricia Brevis · Author'
+        : 'Patricia Brevis · Autora';
+
+    window.scrollTo(0, 0);
+}
+
+</script>
+
 </body>
 </html>
