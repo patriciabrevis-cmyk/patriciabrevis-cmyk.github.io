@@ -1631,4 +1631,29 @@ function setLanguage(lang) {
 
 <!-- FIN DEL SISTEMA DE CONTACTO -->
 </body>
+    <!-- ELIMINAR CONTACTO ANTERIOR -->
+
+<script>
+(function () {
+
+    ["contacto-es", "contacto-en"].forEach(function(id) {
+
+        const section = document.getElementById(id);
+
+        if (!section) return;
+
+        section.querySelectorAll(
+            ".btn-contact, .email-text"
+        ).forEach(function(element) {
+
+            element.remove();
+
+        });
+
+    });
+
+})();
+</script>
+
+<!-- FIN DE LA ACTUALIZACIÓN -->
 </html>
