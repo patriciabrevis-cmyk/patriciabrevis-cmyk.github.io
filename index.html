@@ -1,311 +1,430 @@
-HTML
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cicatrices que evangelizan — Patricia Brevis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     : root {
-      --bg-color: #faf8f5;
-      --card-bg: #ffffff;
-      --text-main: #2c2520;
-      --text-muted: #6b5e55;
-      --accent: #8c4a27;
-      --accent-hover: #6e381b;
-      --border-soft: #e6dfd5;
+      --azul: #17283B;
+      --dorado: #B99A58;
+      --marfil: #F6F1E7;
+      --blanco: #FFFFFF;
+      --tierra: #786B5F;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    }
+
+    html {
+      scroll-behaviour: smooth;
     }
 
     body {
-      font-family: 'Georgia', 'Times New Roman', serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.75;
-      padding: 1.5rem 1.25rem 2.5rem;
+      margin: 0;
+      background: var(--marfil);
+      color: var(--azul);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.85;
     }
 
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .top-bar {
+    nav {
       display: flex;
-      justify-content: flex-end;
-      padding-bottom: 1rem;
+      justify-content: space-between;
+      align-items: centre;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 18px 32px;
+      background: var(--azul);
+      border-bottom: 1px solid rgba(185, 154, 88, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-size: 15px;
+      transition: colour 0.2s ease;
+    }
+
+    nav a: hover {
+      color: var(--dorado);
     }
 
     .lang-switcher {
       display: inline-flex;
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      background-color: var(--card-bg);
+      border: 1px solid var(--dorado);
+      border-radius: 6px;
       overflow: hidden;
-      font-family: system-ui, -apple-system, sans-serif;
     }
 
     .lang-btn {
-      border: none;
       background: transparent;
-      padding: 0.4rem 0.95rem;
-      font-size: 0.82rem;
+      color: var(--blanco);
+      border: none;
+      padding: 6px 14px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text-muted);
+      border-radius: 0;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .lang-btn.active {
-      background-color: var(--accent);
-      color: #ffffff;
+      background: var(--dorado);
+      color: var(--azul);
     }
 
-    header {
-      text-align: centre;
-      padding: 2.5rem 1.5rem 3rem;
-      border-bottom: 1px solid var(--border-soft);
+    .lang-btn:hover:not(.active) {
+      background: rgba(185, 154, 88, 0.2);
+      color: var(--dorado);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #17283B, #34465A);
+      color: var(--blanco);
+      padding: 95px 25px;
+      text-align: center;
     }
 
     .badge {
       display: inline-block;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.78rem;
+      font-size: 13px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 0.3rem 0.9rem;
+      color: var(--dorado);
+      border: 1px solid var(--dorado);
+      padding: 5px 16px;
       border-radius: 999px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-top: 0;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
-      font-weight: normal;
-      line-height: 1.2;
-      color: var(--text-main);
-      margin-bottom: 1rem;
-    }
-
-    .subtitle {
-      font-size: clamp(1.15rem, 2.5vw, 1.4rem);
-      font-style: italic;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto 1.75rem;
-    }
-
-    .author {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    section {
-      padding: 2.75rem 0;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
+      font-size: clamp(38px, 6vw, 72px);
     }
 
     h2 {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.85rem;
-      letter-spacing: 0.12em;
+      font-size: clamp(30px, 4vw, 44px);
+    }
+
+    h3 {
+      font-size: 28px;
+    }
+
+    .hero h1 {
+      color: var(--dorado);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 20px auto;
+      font-size: 21px;
+      font-style: italic;
+      color: var(--marfil);
+    }
+
+    .hero .author {
+      font-style: normal;
+      font-size: 16px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.25rem;
+      color: var(--dorado);
+      margin-top: 28px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 960px;
+      margin: auto;
+      padding: 25px;
+    }
+
+    section {
+      padding: 45px 15px;
+    }
+
+    section h2 {
+      color: var(--azul);
+      border-bottom: 2px solid var(--dorado);
+      padding-bottom: 15px;
+      margin-bottom: 28px;
     }
 
     p {
-      font-size: 1.1rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 20px;
     }
 
-    .quote-box {
-      background-color: var(--card-bg);
-      border-left: 3px solid var(--accent);
-      padding: 1.5rem 1.75rem;
-      margin: 1.5rem 0;
+    .card {
+      background: var(--blanco);
+      border-radius: 12px;
+      padding: 35px;
+      box-shadow: 0 8px 30px rgba(23, 40, 59, 0.08);
+    }
+
+    blockquote {
+      margin: 30px 0;
+      padding: 22px 30px;
+      border-left: 4px solid var(--dorado);
+      background: var(--blanco);
       font-style: italic;
-      color: var(--text-muted);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      color: var(--tierra);
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 4px 18px rgba(23, 40, 59, 0.05);
     }
 
-    .contact-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 2rem;
-      text-align: centre;
-      margin-top: 1rem;
+    a {
+      color: #72591F;
     }
 
-    .btn-contact {
+    button, .btn, .button {
       display: inline-block;
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 0.85rem 1.75rem;
+      background: var(--dorado);
+      color: var(--azul);
+      border: none;
+      padding: 14px 28px;
       border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      margin-top: 0.75rem;
-      transition: background-colour 0.2s ease;
+      font-family: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
     }
 
-    .btn-contact:hover {
-      background-color: var(--accent-hover);
+    button: hover, .btn: hover, .button: hover {
+      background: #D4BA80;
     }
 
-    .email-text {
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #99762D;
+      outline-offset: 4px;
+    }
+
+    .contact-center {
+      text-align: centre;
+    }
+
+    .email-label {
       display: block;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 0.75rem;
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--tierra);
     }
 
     footer {
+      background: var(--azul);
+      color: var(--marfil);
       text-align: centre;
-      padding-top: 2rem;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      padding: 40px 20px;
+      margin-top: 30px;
+    }
+
+    footer a {
+      color: var(--dorado);
     }
 
     .hidden {
       display: none;
     }
+
+    @media (max-width: 768px) {
+      body {
+        font-size: 16px;
+      }
+
+      nav {
+        justify-content: centre;
+        padding: 16px;
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+
+      main {
+        padding: 12px;
+      }
+
+      section {
+        padding: 30px 10px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behaviour: auto;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Selector de idioma -->
-    <div class="top-bar">
-      <div class="lang-switcher" role="group" aria-label="Selector de idioma / Language switcher">
-        <button id="btn-es" class="lang-btn active" onclick="setLanguage('es')">Español</button>
-        <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">English</button>
-      </div>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav>
+    <div class="nav-links" id="nav-es">
+      <a href="#obra-es">Sobre la obra</a>
+      <a href="#autora-es">Sobre la autora</a>
+      <a href="#contacto-es">Contacto</a>
+    </div>
+    <div class="nav-links hidden" id="nav-en">
+      <a href="#obra-en">About the Book</a>
+      <a href="#autora-en">About the Author</a>
+      <a href="#contacto-en">Contact</a>
+    </div>
+    <div class="lang-switcher" role="group" aria-label="Selector de idioma / Language switcher">
+      <button id="btn-es" class="lang-btn active" onclick="setLanguage('es')">Español</button>
+      <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- VERSIÓN EN ESPAÑOL -->
+  <div id="content-es">
+    <div class="hero">
+      <span class="badge">Libro en preparación</span>
+      <h1>Cicatrices que evangelizan</h1>
+      <p>Cómo la fidelidad a Cristo me sostuvo cuando lo perdí todo</p>
+      <p class="author">Por Patricia Brevis</p>
     </div>
 
-    <!-- VERSIÓN EN ESPAÑOL -->
-    <div id="content-es">
-      <header>
-        <span class="badge">Libro en preparación</span>
-        <h1>Cicatrices que evangelizan</h1>
-        <p class="subtitle">Cómo la fidelidad a Cristo me sostuvo cuando lo perdí todo</p>
-        <p class="author">Por Patricia Brevis</p>
-      </header>
-
-      <section>
+    <main>
+      <section id="obra-es">
         <h2>Sobre la obra</h2>
-        <p>
-          Hay pérdidas que parecen arrasar con toda certeza humana y dejan marcas profundas en el alma. Sin embargo, cuando esas heridas son entregadas a Dios, dejan de ser señales de derrota para convertirse en testimonio vivo de su gracia y fidelidad.
-        </p>
-        <p>
-          <em>Cicatrices que evangelizan</em> es un relato íntimo y honesto sobre atravesar el despojo, el desarraigo y la incertidumbre agarrada de la mano de Cristo, descubriendo que lo que parecía el final era en realidad el comienzo de una restauración más profunda.
-        </p>
-        <div class="quote-box">
-          «Las cicatrices no niegan la herida; confirman que la gracia fue más fuerte que el dolor y que la historia no terminó en la caída.»
+        <div class="card">
+          <p>
+            Hay pérdidas que parecen arrasar con toda certeza humana y dejan marcas profundas en el alma. Sin embargo, cuando esas heridas son entregadas a Dios, dejan de ser señales de derrota para convertirse en testimonio vivo de su gracia y fidelidad.
+          </p>
+          <p>
+            <em>Cicatrices que evangelizan</em> es un relato íntimo y honesto sobre atravesar el despojo, el desarraigo y la incertidumbre agarrada de la mano de Cristo, descubriendo que lo que parecía el final era en realidad el comienzo de una restauración más profunda.
+          </p>
+          <blockquote>
+            «Las cicatrices no niegan la herida; confirman que la gracia fue más fuerte que el dolor y que la historia no terminó en la caída.»
+          </blockquote>
         </div>
       </section>
 
-      <section>
+      <section id="autora-es">
         <h2>Sobre la autora</h2>
-        <p>
-          <strong>Patricia Brevis</strong> es economista, académica y educadora con máster en Pedagogía Universitaria. A lo largo de su vida ha unido la vocación docente y la investigación comunitaria con una fe probada en los momentos más exigentes de su camino entre América Latina y Nueva Zelanda. Hoy escribe para compartir cómo la fidelidad de Cristo sostiene, reconstruye y da sentido incluso en medio de las pruebas más silenciosas.
-        </p>
+        <div class="card">
+          <p>
+            <strong>Patricia Brevis</strong> es economista, académica y educadora con máster en Pedagogía Universitaria. A lo largo de su vida ha unido la vocación docente y la investigación comunitaria con una fe probada en los momentos más exigentes de su camino entre América Latina y Nueva Zelanda.
+          </p>
+          <p>
+            Hoy escribe para compartir cómo la fidelidad de Cristo sostiene, reconstruye y da sentido incluso en medio de las pruebas más silenciosas.
+          </p>
+        </div>
       </section>
 
-      <section>
+      <section id="contacto-es">
         <h2>Contacto y novedades</h2>
-        <div class="contact-card">
+        <div class=" card contact-centre">
           <p>
             Si deseas recibir noticias sobre el lanzamiento del libro, compartir una reflexión o ponerte en contacto por motivos editoriales o comunitarios, escríbeme directamente:
           </p>
-          <a class="btn-contact" href="mailto:patriciabrevis2@gmail.com?subject=Consulta%20sobre%20el%20libro%20Cicatrices%20que%20evangelizan">
+          <a class="btn" href="mailto:patriciabrevis2@gmail.com?subject=Consulta%20sobre%20el%20libro%20Cicatrices%20que%20evangelizan">
             Escribir a Patricia
           </a>
-          <span class="email-text">patriciabrevis2@gmail.com</span>
+          <span class="email-label">patriciabrevis2@gmail.com</span>
         </div>
       </section>
+    </main>
 
-      <footer>
-        <p>&copy; 2026 Patricia Brevis. Todos los derechos reservados.</p>
-      </footer>
+    <footer>
+      <p>&copy; 2026 Patricia Brevis &middot; <a href="mailto:patriciabrevis2@gmail.com">patriciabrevis2@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <!-- VERSIÓN EN INGLÉS -->
+  <div id="content-en" class="hidden">
+    <div class="hero">
+      <span class="badge">Forthcoming Book</span>
+      <h1>Scars That Evangelize</h1>
+      <p>How Faithfulness to Christ Sustained Me When I Lost Everything</p>
+      <p class="author">By Patricia Brevis</p>
     </div>
 
-    <!-- VERSIÓN EN INGLÉS -->
-    <div id="content-en" class="hidden">
-      <header>
-        <span class="badge">Forthcoming Book</span>
-        <h1>Scars That Evangelize</h1>
-        <p class="subtitle">How Faithfulness to Christ Sustained Me When I Lost Everything</p>
-        <p class="author">By Patricia Brevis</p>
-      </header>
-
-      <section>
+    <main>
+      <section id="obra-en">
         <h2>About the Book</h2>
-        <p>
-          Some losses seem to sweep away every human certainty, leaving deep marks upon the soul. Yet when those wounds are surrendered to God, they cease to be signs of defeat and become a living testimony of His grace and faithfulness.
-        </p>
-        <p>
-          <em>Scars That Evangelize</em> is an intimate and candid account of walking through loss, uprooting, and uncertainty holding fast to Christ—discovering that what looked like the end was in truth the beginning of a deeper restoration.
-        </p>
-        <div class="quote-box">
-          “Scars do not deny the wound; they confirm that grace was stronger than the pain, and that the story did not end in the fall.”
+        <div class="card">
+          <p>
+            Some losses seem to sweep away every human certainty, leaving deep marks upon the soul. Yet when those wounds are surrendered to God, they cease to be signs of defeat and become a living testimony of His grace and faithfulness.
+          </p>
+          <p>
+            <em>Scars That Evangelize</em> is an intimate and candid account of walking through loss, uprooting, and uncertainty holding fast to Christ—discovering that what looked like the end was in truth the beginning of a deeper restoration.
+          </p>
+          <blockquote>
+            “Scars do not deny the wound; they confirm that grace was stronger than the pain, and that the story did not end in the fall.”
+          </blockquote>
         </div>
       </section>
 
-      <section>
+      <section id="autora-en">
         <h2>About the Author</h2>
-        <p>
-          <strong>Patricia Brevis</strong> is an economist, academic, and educator holding a Master’s degree in University Pedagogy. Throughout her life, she has woven together a vocation for teaching and community-engaged research with a faith tested through the most demanding seasons of her journey between Latin America and New Zealand. Today, she writes to share how Christ’s faithfulness sustains, rebuilds, and brings purpose even in the quietest trials.
-        </p>
+        <div class="card">
+          <p>
+            <strong>Patricia Brevis</strong> is an economist, academic, and educator holding a Master’s degree in University Pedagogy. Throughout her life, she has woven together a vocation for teaching and community-engaged research with a faith tested through the most demanding seasons of her journey between Latin America and New Zealand.
+          </p>
+          <p>
+            Today, she writes to share how Christ’s faithfulness sustains, rebuilds, and brings purpose even in the quietest trials.
+          </p>
+        </div>
       </section>
 
-      <section>
+      <section id="contacto-en">
         <h2>Contact &amp; Updates</h2>
-        <div class="contact-card">
+        <div class=" card contact-centre">
           <p>
             If you would like to receive updates on the book’s release, share a reflection, or reach out for publishing or community inquiries, feel free to write directly:
           </p>
-          <a class="btn-contact" href="mailto:patriciabrevis2@gmail.com?subject=Inquiry%20about%20the%20book%20Scars%20That%20Evangelize">
+          <a class="btn" href="mailto:patriciabrevis2@gmail.com?subject=Inquiry%20about%20the%20book%20Scars%20That%20Evangelize">
             Write to Patricia
           </a>
-          <span class="email-text">patriciabrevis2@gmail.com</span>
+          <span class="email-label">patriciabrevis2@gmail.com</span>
         </div>
       </section>
+    </main>
 
-      <footer>
-        <p>&copy; 2026 Patricia Brevis. All rights reserved.</p>
-      </footer>
-    </div>
+    <footer>
+      <p>&copy; 2026 Patricia Brevis &middot; <a href="mailto:patriciabrevis2@gmail.com">patriciabrevis2@gmail.com</a></p>
+    </footer>
   </div>
 
   <script>
     function setLanguage(lang) {
       const contentEs = document.getElementById('content-es');
       const contentEn = document.getElementById('content-en');
+      const navEs = document.getElementById('nav-es');
+      const navEn = document.getElementById('nav-en');
       const btnEs = document.getElementById('btn-es');
       const btnEn = document.getElementById('btn-en');
 
       if (lang === 'en') {
         contentEs.classList.add('hidden');
         contentEn.classList.remove('hidden');
+        navEs.classList.add('hidden');
+        navEn.classList.remove('hidden');
         btnEn.classList.add('active');
         btnEs.classList.remove('active');
         document.documentElement.lang = 'en';
@@ -313,6 +432,8 @@ HTML
       } else {
         contentEn.classList.add('hidden');
         contentEs.classList.remove('hidden');
+        navEn.classList.add('hidden');
+        navEs.classList.remove('hidden');
         btnEs.classList.add('active');
         btnEn.classList.remove('active');
         document.documentElement.lang = 'es';
